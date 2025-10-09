@@ -1,0 +1,64 @@
+--Propuesto Nº 1: Defina una función que, aplicada a una lista de listas, permita obtener una lista de un solo nivel.
+--aplanar :: [[a]] -> [a] 
+--aplanar [] = []
+--aplanar (x:xs)=x++aplanar xs
+
+--Propuesto Nº 2: Sea lista1 = [[100, 1], [200, 2]] y lista2 = [[2, 20], [1, 10]]
+--Evaluar la siguiente construcción:
+--[(head x) : [ last y | y <- lista2, last x == head y] | x <- lista1]
+--1er iteracion
+--[100: [ last y | y <- [[2, 20], [1, 10]], 1 == 2] | x <- [[100, 1], [200, 2]]]
+--no hay coincidencias, por lo tanto no se agrega nada
+--2da iteracion
+--[100: [ 10 | y <- [[2, 20], [1, 10]], 1 == 1] | x <- [[100, 1], [200, 2]]]
+--[100: [10]]
+--3er iteracion
+--[200: [ 20 | y <- [[2, 20], [1, 10]], 2 == 2] | x <- [[100, 1], [200, 2]]]
+--[200: [20]]
+--4ta iteracion
+--[200: [ [] | y <- [[2, 20], [1, 10]], 2 == 1] | x <- [[100, 1], [200, 2]]]
+--[200: []]
+--no hay coincidencias, por lo tanto no se agrega nada
+--Resultado final
+--[[100, 10], [200, 20]]
+
+--Propuesto Nº 3: Evaluar la siguiente construcción:
+--map (\x -> map (\y -> (x , y)) [ 'a', 'b']) [1..3]
+--1er iteracion
+--map (1 -> map (\y -> (1 , y)) [ 'a', 'b']) [1..3]
+--[ (1, 'a'), (1, 'b')]
+--2da iteracion
+--map (2 -> map (\y -> (2 , y)) [ 'a', 'b']) [1..3]
+--[ (2, 'a'), (2, 'b')]
+--3er iteracion
+--map (3 -> map (\y -> (3 , y)) [ 'a', 'b']) [1..3]
+--[ (3, 'a'), (3, 'b')]
+--Resultado final
+--[ [(1, 'a'), (1, 'b')], [(2, 'a'), (2, 'b')], [(3, 'a'), (3, 'b')] ]
+
+--Propuesto Nº 4: Realizar el seguimiento para scanner 3 [2,5,1]
+--scanner :: Integral a => a -> [a] -> [a]
+--scanner n [] = [n]
+--scanner n (x:xs) = x + head (scanner n xs) : scanner n xs
+                                 --2+9:[9,4,3]= [11,9,4,3]
+--2) scanner 3 (2:[5,1])=2 + head (scanner 3 [5,1]) : scanner 3 [5,1]
+                                                            --5+4:[4,3]= [9,4,3]
+                                --2)scanner 3 (5,[1])= 5 + head (scanner 3 [1]) : scanner 3 [1]
+                                                                                               --1+3:[3]=[4,3]
+                                  --                             2) scanner 3 (1:[]) = 1 + head (scanner 3 []) : scanner 3 []
+                                    --                                                            1) scanner 3 [] = [3]
+--Resultado final
+--[11, 9, 4, 3]
+
+--Propuesto Nº 5: Escriba un programa que recibiendo como argumento una lista de listas donde
+--cada sublista contiene nombre del docente, dedicación y carrera donde trabaja; entregue como
+--resultado una lista con los nombres de los docentes que cobrarán un plus considerando que los
+--cobrarán aquellos docentes que tenga solamente un cargo con dedicación simple.
+--listaDocentes=[["Ana","Exclusivo","LSI"],["Mary","Semi","LCC"],["Jose","Simple","LSI"],["Mary","Simple","LSI"], ["Pepe","Simple","LSI"]]
+--plus :: [[String]] -> [String]
+--plus [] = []
+--docentes ([nombre,dedicacion,_]:xs)
+--    | dedicacion=="Simple" = nombre : plus xs
+--    | otherwise = plus xs
+    
+

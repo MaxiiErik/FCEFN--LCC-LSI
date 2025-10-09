@@ -1,0 +1,15 @@
+1-hombre(carlos).
+2-hombre(juan).
+3-hombre(pedro).
+4-hermano(carlos,maria).
+5-hermano(carlos,juan).
+6-hermano(carlos,raul).
+7-madre(maria,luis).
+8-madre(maria,hugo).
+9-padre(raul,jose).
+padre(jua)
+10-tio(pablo,luis).
+11-tio(X,Y):-hombre(X),hermano(X,Z),progenitor(Z,Y).
+12-progenitor(juan,pedro).
+13-progenitor(X,Y):-padre(X,Y).
+14-progenitor(X,Y):-madre(X,Y).
