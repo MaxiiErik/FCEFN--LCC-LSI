@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Formulario</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="texto.html">Texto</a></li>
+            <li><a href="tabla.html">Tabla</a></li>
+            <li><a href="multimedia.html">Multimedia</a></li>
+            <li><a href="formulario.html">Formulario</a></li>
+        </ul>
+    </nav>
+    <div>
+        <form>
+            <fieldset>
+                <legend>Informacion Personal</legend>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required><br><br>
+                <label for="apellido">Apellido:</label>
+                <input type="text" id="apellido" name="apellido" required><br><br>
+                <label for="fecha-nacimiento">Fecha de Nacimiento:</label>
+                <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required><br><br>
+                <label>Género:</label>
+                <input type="radio" id="masculino" name="genero" value="masculino" required>
+                <label for="masculino">Masculino</label>
+                <input type="radio" id="femenino" name="genero" value="femenino" required>
+                <label for="femenino">Femenino</label>
+                <input type="radio" id="otro" name="genero" value="otro" required>
+                <label for="otro">Otro</label><br><br>
+            </fieldset>
+            <fieldset>
+                <legend>Informacion de Contacto</legend>
+                <label for="email">Dirección de Correo Electrónico:</label>
+                <input type="email" id="email" name="email" required><br><br>
+                <label for="telefono">Número de Teléfono:</label>
+                <input type="number" id="telefono" name="telefono" required><br><br>
+                <label for="direccion">Dirección:</label><br>
+                <textarea id="direccion" name="direccion" rows="4" cols="50"></textarea><br><br>
+            </fieldset>
+            <fieldset>
+                <legend>Informacion de Cuenta</legend>
+                <label for="usuario">Nombre de Usuario:</label>
+                <input type="text" id="usuario" name="usuario" required><br><br>
+                
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required><br><br>
+                
+                <label for="confirm-password">Confirmación de Contraseña:</label>
+                <input type="password" id="confirm-password" name="confirm-password" required><br><br>
+            </fieldset>
+            <fieldset>
+                <legend>Preferencias</legend>
+                <label for="color-favorito">Seleccionar un Color Favorito:</label>
+                <select id="color-favorito" name="color-favorito">
+                    <option value="rojo">Rojo</option>
+                    <option value="azul">Azul</option>
+                    <option value="verde">Verde</option>
+                    <option value="amarillo">Amarillo</option>
+                </select><br><br>
+                
+                <input type="checkbox" id="terminos" name="terminos" required>
+                <label for="terminos">Aceptar Términos y Condiciones</label><br><br>
+                </datalist>
+            </fieldset>
+            <input type="submit" value="Registrarse">
+          </form> 
+    </div>
+</body>
+<footer>
+    <a href="index.html">Volver a Inicio</a> | <a href="mailto:info@miorganizacion.com">Enviar correo electrónico</a> | <a href="tel:+1234567890">Llamar por teléfono</a>
+    <p>&#169; Mi Organización - Todos los derechos reservados</p>
+    <p>Maximiliano Alcalá E099-122/E010-228</p>
+</footer>

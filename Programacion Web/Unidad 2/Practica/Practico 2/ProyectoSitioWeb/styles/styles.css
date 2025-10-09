@@ -1,0 +1,550 @@
+/* Estilos generales */
+body {
+    margin-top: 80px;
+    font-family: Arial, sans-serif;
+    padding: 0;
+    background-color: #212020 ;
+}
+
+
+
+/* Estilos generales del carousel */
+#carouselExampleCaptions {
+    max-width: 1200px; /* Ancho máximo del slider */
+    margin: 0 auto; /* Centrar el carousel horizontalmente */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra */
+    border-radius: 10px; /* Bordes redondeados */
+    overflow: hidden; /* Evitar que el contenido se salga */
+}
+
+/* Estilos para las imágenes del slider */
+#carouselExampleCaptions .carousel-item img {
+    filter: brightness(75%); /* Reducir brillo de las imágenes */
+    object-fit: cover; /* Cubrir sin distorsionar */
+    height: 600px; /* Controlar la altura de las imágenes */
+    width: 100%; /* Asegurarse de que ocupen todo el ancho */
+    transition: transform 0.5s ease; /* Animación suave para el zoom */
+}
+
+#carouselExampleCaptions .carousel-item img:hover {
+    transform: scale(1.05); /* Efecto de zoom al pasar el mouse */
+}
+
+/* Estilos para los textos del carousel */
+#carouselExampleCaptions .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo semitransparente */
+    padding: 20px; /* Espaciado interno */
+    border-radius: 10px; /* Bordes redondeados */
+    max-width: 90%; /* Limitar el ancho máximo del texto */
+    margin: 0 auto; /* Centrar el contenido */
+    bottom: 50px; /* Posicionar el texto un poco más arriba */
+}
+
+#carouselExampleCaptions .carousel-caption h5 {
+    font-size: 24px; /* Tamaño del título */
+    font-weight: bold; /* Negrita */
+    color: #ffcc00; /* Color del título */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7); /* Sombra del texto */
+    word-wrap: break-word; /* Forzar el salto de línea si es necesario */
+}
+
+#carouselExampleCaptions .carousel-caption p {
+    font-size: 16px; /* Tamaño del párrafo */
+    color: #fff; /* Color del texto */
+    margin-top: 10px; /* Separación superior */
+    word-wrap: break-word; /* Forzar el salto de línea si es necesario */
+}
+
+/* Estilos para los botones del slider */
+#carouselExampleCaptions .carousel-caption button,
+#carouselExampleCaptions .carousel-caption a.btn {
+    background-color: #ffcc00; /* Fondo amarillo */
+    color: #5b3a29; /* Color del texto */
+    border: none; /* Sin borde */
+    padding: 10px 20px; /* Espaciado interno */
+    font-size: 16px; /* Tamaño del texto */
+    font-weight: bold; /* Negrita */
+    border-radius: 5px; /* Bordes redondeados */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transición suave */
+    cursor: pointer; /* Cambia el cursor al pasar por encima */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover con animación y cambio de color */
+#carouselExampleCaptions .carousel-caption button:hover,
+#carouselExampleCaptions .carousel-caption a.btn:hover {
+    background-color: #e0b000; /* Fondo más oscuro al hacer hover */
+    color: #fff; /* Texto blanco al hacer hover */
+    transform: scale(1.1); /* Efecto de agrandamiento */
+}
+
+/* Agregar un brillo en hover */
+#carouselExampleCaptions .carousel-caption button:hover::before,
+#carouselExampleCaptions .carousel-caption a.btn:hover::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+    border-radius: 50%;
+}
+
+#carouselExampleCaptions .carousel-caption button:hover::before,
+#carouselExampleCaptions .carousel-caption a.btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Animación de pulsación */
+@keyframes pulsar {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#carouselExampleCaptions .carousel-caption button:hover,
+#carouselExampleCaptions .carousel-caption a.btn:hover {
+    animation: pulsar 0.7s infinite; /* Efecto de pulsación */
+}
+
+/* Personalizar los controles de navegación */
+#carouselExampleCaptions .carousel-control-prev-icon,
+#carouselExampleCaptions .carousel-control-next-icon {
+    filter: invert(1); /* Cambiar el color a blanco */
+    width: 50px;
+    height: 50px;
+}
+
+/* Personalizar los indicadores */
+#carouselExampleCaptions .carousel-indicators button {
+    background-color: #ffcc00; /* Color de los indicadores */
+    border-radius: 50%; /* Forma circular */
+    width: 12px;
+    height: 12px;
+}
+
+#carouselExampleCaptions .carousel-indicators .active {
+    background-color: #e0b000; /* Color de los indicadores activos */
+}
+
+/* Media queries para pantallas más pequeñas */
+@media (max-width: 768px) {
+    #carouselExampleCaptions .carousel-item img {
+        height: 300px; /* Reducir altura de imágenes en pantallas pequeñas */
+    }
+
+    #carouselExampleCaptions .carousel-caption {
+        padding: 15px; /* Reducir padding en pantallas pequeñas */
+        bottom: 30px; /* Ajustar la posición del texto */
+    }
+
+    #carouselExampleCaptions .carousel-caption h5 {
+        font-size: 18px; /* Reducir el tamaño del título */
+    }
+
+    #carouselExampleCaptions .carousel-caption p {
+        font-size: 14px; /* Reducir el tamaño del párrafo */
+    }
+
+    #carouselExampleCaptions .carousel-caption button {
+        padding: 8px 15px; /* Reducir el padding del botón */
+        font-size: 14px; /* Reducir el tamaño del texto en el botón */
+    }
+}
+
+@media (max-width: 480px) {
+    #carouselExampleCaptions .carousel-item img {
+        height: 200px; /* Más pequeño en pantallas extra pequeñas */
+    }
+
+    #carouselExampleCaptions .carousel-caption h5 {
+        font-size: 16px; /* Más pequeño en pantallas extra pequeñas */
+    }
+
+    #carouselExampleCaptions .carousel-caption p {
+        font-size: 12px; /* Ajustar el texto en móviles muy pequeños */
+    }
+
+    #carouselExampleCaptions .carousel-caption button {
+        padding: 6px 10px; /* Botón más pequeño */
+        font-size: 12px; /* Texto del botón más pequeño */
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Estilos para el header */
+.header {
+    background-color: #5b3a29; /* Color de fondo del header */
+    padding: 10px 20px; /* Espaciado interno */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Sombra en el header */
+    position: fixed; /* Mantener el header fijo en la parte superior */
+    top: 0; /* Alinearlo en la parte superior */
+    left: 0; /* Alinearlo a la izquierda */
+    width: 100%; /* Ancho completo */
+    z-index: 1000; /* Asegura que el header esté por encima de otros elementos */
+    transition: background-color 0.3s ease; /* Transición para cambiar el fondo */
+}
+
+/* Cambiar color de fondo del header al hacer scroll */
+.header.scrolled {
+    background-color: #4a2d23; /* Color más oscuro al hacer scroll */
+}
+
+/* Contenedor de logo y enlaces */
+.header header {
+    display: flex; /* Usar flexbox para alinear los elementos */
+    align-items: center; /* Alineación vertical */
+    justify-content: center; /* Espacio entre logo y enlaces */
+}
+
+.logoo img {
+    max-height: 90px; /* Altura máxima del logo */
+    margin-right: 20px; /* Espacio a la derecha del logo */
+}
+
+.header ul {
+    display: flex; /* Usar flexbox para alinear los elementos */
+    list-style-type: none; /* Eliminar los puntos de la lista */
+    padding: 0; /* Sin padding */
+    margin: 0; /* Sin margen */
+    align-items: center; /* Centrar verticalmente los elementos */
+}
+
+.header ul li {
+    margin-right: 20px; /* Espacio entre los elementos de la lista */
+}
+
+/* Estilo para los enlaces del header */
+.header ul li a {
+    text-decoration: none; /* Sin subrayado */
+    color: #fff; /* Color del texto */
+    padding: 10px 15px; /* Espacio alrededor del texto */
+    font-size: 16px; /* Tamaño del texto */
+    font-weight: bold; /* Negrita */
+    border-radius: 5px; /* Bordes redondeados */
+    transition: background-color 0.3s, transform 0.3s ease; /* Transiciones suaves */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover para los enlaces */
+.header ul li a:hover {
+    background-color: #ffcc00; /* Fondo amarillo al hacer hover */
+    color: #5b3a29; /* Color marrón del texto */
+    transform: scale(1.05); /* Efecto de agrandamiento al hacer hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Agregar sombra al hacer hover */
+}
+
+/* Efecto de brillo suave al hacer hover */
+.header ul li a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(234, 137, 9, 0.2);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease;
+    border-radius: 50%;
+    z-index: -1; /* Detrás del texto */
+}
+
+.header ul li a:hover::before {
+    transform: translate(-50%, -50%) scale(1); /* Expansión del brillo */
+}
+
+/* Estilo para la animación en los botones al hacer hover */
+@keyframes pulsar-header {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Efecto de pulsación continua al hacer hover */
+.header ul li a:hover {
+    animation: pulsar-header 0.6s infinite; /* Efecto de pulsación en hover */
+}
+
+/* Efecto de cambio en pantallas pequeñas */
+@media (max-width: 768px) {
+    .header ul li {
+        margin-right: 10px; /* Reducir el espacio entre enlaces */
+    }
+
+    .header ul li a {
+        padding: 8px 10px; /* Reducir el padding en pantallas pequeñas */
+        font-size: 14px; /* Reducir el tamaño del texto */
+    }
+}
+
+
+
+
+/* Estilos para la sección de varias fotos */
+.publi {
+    text-align: center; /* Centrar el texto y el contenido */
+    color: #fff; /* Color del texto */
+    margin: 50px 0; /* Margen superior e inferior */
+}
+
+.publi h2 {
+    font-size: 28px; /* Tamaño del título */
+    margin-bottom: 20px; /* Espacio debajo del título */
+    color: #feda6a; /* Color del título */
+}
+
+.gallery-images {
+    display: flex; /* Colocar las imágenes en una fila */
+    flex-wrap: wrap; /* Permitir que las imágenes se ajusten si la pantalla es pequeña */
+    justify-content: center; /* Centrar las imágenes dentro de la galería */
+    gap: 15px; /* Espacio entre cada imagen */
+}
+
+.gallery-images img {
+    width: 300px; /* Ancho fijo de cada imagen */
+    height: 500px; /* Alto fijo para mantener uniformidad */
+    object-fit: cover; /* Asegura que las imágenes mantengan su proporción */
+    border: 2px solid #ffcc00; /* Borde amarillo alrededor de cada imagen */
+    border-radius: 10px; /* Bordes redondeados */
+    transition: transform 0.3s ease; /* Animación para hacer zoom al pasar el mouse */
+}
+
+.gallery-images img:hover {
+    transform: scale(1.05); /* Efecto de zoom al pasar el mouse */
+}
+
+.publi p {
+    font-size: 20px; /* Tamaño del texto del párrafo */
+    margin-top: 20px; /* Espacio encima del párrafo */
+    color: #fff; /* Color del texto */
+}
+
+.publi .boton {
+    display: inline-block; /* Para que el botón se ajuste al texto */
+    background-color: #ffcc00; /* Color de fondo del botón */
+    color: #5b3a29; /* Color del texto del botón */
+    padding: 20px 40px; /* Espaciado interno del botón */
+    margin-top: 20px; /* Espacio entre el párrafo y el botón */
+    border-radius: 5px; /* Bordes redondeados */
+    font-size: 18px;
+}
+
+.publi .boton:hover {
+    background-color: #e0b000; /* Cambio de color al pasar el mouse */
+    color: #fff; /* Color del texto al pasar el mouse */
+}
+
+
+
+
+
+
+
+
+/* Estilo para el contenedor del mapa */
+.textomaps {
+    text-align: center; 
+    color: #fff;
+    margin-bottom: 40px; /* Espacio entre el mapa y el footer */
+}
+
+.map {
+    max-width: 1320px; /* Ancho máximo del mapa */
+    margin: auto; /* Centra el mapa */
+    border: 1.5px solid #feda6a; /* Color de borde */
+    border-radius: 10px; /* Bordes redondeados */
+}
+
+
+.map iframe {
+    width: 100%; /* Ancho completo del contenedor */
+    height: 300px; /* Altura del iframe */
+    border: 0; /* Elimina el borde del iframe */
+    border-radius: 10px; /* Bordes redondeados en el iframe */
+}
+
+.map h2 {
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+
+/* Estilos para el footer */
+footer {
+    background-color: #5b3a29; /* Color de fondo del footer */
+    color: #fff; /* Color de texto en el footer */
+    padding: 10px; /* Espaciado interno */
+    text-align: center; /* Centrar el texto */
+    position: relative; /* Para posicionar elementos si es necesario */
+    margin-top: 20px; /* Espacio entre el mapa y el footer */
+}
+
+.footer-logo img {
+    width: 95px; /* Ajusta el ancho del logo*/
+    height: auto; /* Mantiene la relación de aspecto */
+    margin-bottom: 10px; /* Espacio entre el logo y el texto */
+}
+
+.footer-contact p {
+    margin: 5px 0; /* Espaciado entre los párrafos */
+    font-size: 20px; /* Tamaño de fuente para contacto */
+}
+
+.footer-social {
+    margin-top: 15px; /* Espacio entre contacto y redes sociales */
+}
+
+.footer-social a {
+    margin: 0 15px; /* Espaciado entre los iconos de redes sociales */
+    color: #ffcc00; /* Color de los iconos */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 25px; /* Tamaño de los iconos */
+}
+
+.footer-social a:hover {
+    color: #fff; /* Color al pasar el mouse por encima */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Estilos para la sección de contacto */
+.seccion-contacto {
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.seccion-contacto h1 {
+    font-size: 36px;
+    color: #feda6a;
+    margin-bottom: 20px;
+}
+
+.seccion-contacto p {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 30px;
+}
+
+/* Estilos para el botón de WhatsApp */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #0f7434;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-size: 18px;
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #0a381a;
+}
+
+/* Estilos para el formulario */
+form fieldset {
+    border: 2px solid #f1fd05;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+form legend{
+    font-size: 25px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+
+}
+
+form label {
+    font-size: 18px;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+form input[type="text"],
+form input[type="number"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+form input[type="submit"] {
+    background-color: #ffcc00;
+    color: #5b3a29;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form input[type="submit"]:hover {
+    background-color: #e0b000;
+}
