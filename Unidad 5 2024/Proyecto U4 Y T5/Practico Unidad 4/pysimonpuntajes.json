@@ -1,0 +1,30 @@
+[
+    {
+        "nombre": "Maxi",
+        "fecha": "24/06/24",
+        "hora": "11:18:15",
+        "puntaje": 7,
+        "dificultad": "Principiante"
+    },
+    {
+        "nombre": "Maxi",
+        "fecha": "24/06/24",
+        "hora": "11:18:58",
+        "puntaje": 8,
+        "dificultad": "Experto"
+    },
+    {
+        "nombre": "Maxi",
+        "fecha": "24/06/24",
+        "hora": "11:19:18",
+        "puntaje": 3,
+        "dificultad": "Super Experto"
+    },
+    {
+        "nombre": "250",
+        "fecha": "25/06/24",
+        "hora": "00:32:05",
+        "puntaje": 4,
+        "dificultad": "Experto"
+    }
+]

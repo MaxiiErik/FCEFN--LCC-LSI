@@ -1,0 +1,435 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: rgb(0, 0, 0);
+    background-color: #d9aa82;
+}
+
+.encabezado {
+    background-color: #567d91;
+    height: 10%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.encabezado h1 {
+    color: #fdfdfd;
+    font-size: 50px;
+    margin: 0;
+    font-family: 'Arial Black', sans-serif;
+    text-shadow: 0px 4px #000000;
+}
+
+.logo {
+    width: 130px; 
+    height: auto;
+    margin: 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem;
+}
+
+.boton-accion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #4CAF50;
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 3px;
+    margin: 9px auto;
+    max-width: 400px;
+    width: 300px;
+    margin-top: -20px;
+}
+
+.boton-accion:hover {
+    background-color: #3e8e41;
+}
+
+.radio {
+    display: none;
+}
+
+.contenedor-lista, .contenedor-formulario {
+    display: none;
+}
+
+#mostrar-lista:checked ~ .contenedor-lista {
+    display: block;
+}
+
+#mostrar-formulario:checked ~ .contenedor-formulario {
+    display: block;
+}
+
+.scroll-window {
+    height: 265px;
+    width: auto;
+    overflow: auto;
+    padding: 10px;
+    margin: 2px;
+}
+
+.sucursales-sucursal {
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 400px;
+    height: 200px;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+.contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenido p {
+    margin-bottom: 10px;
+}
+
+.sucursales-sucursal button {
+    margin-left: auto;
+    padding: 8px 20px;
+    background-color: #e75e14;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.sucursales-sucursal button:hover {
+    background-color: #ef0b0b;
+}
+
+.contenedor-formulario form {
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 400px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.contenedor-formulario label {
+    margin-bottom: 10px;
+}
+
+.contenedor-formulario input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.contenedor-formulario button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: -10px;
+}
+
+.contenedor-formulario button[type="submit"]:hover {
+    background-color: #3e8e41;
+}
+
+.volver {
+    text-align: center;
+    width: 100%;
+    padding: 10px 0;
+    border-radius: 5px;
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    margin: auto;
+}
+
+.volver button {
+    width: 150px;
+    background-color: #4CAF50;
+    color: #ffffff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.volver button:hover {
+    background-color: #45a049;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+.menu a {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    border: 1px solid #000000;
+    cursor: pointer;
+    margin: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: #3e8e41;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.menu button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    border: 1px solid #000000;
+    cursor: pointer;
+    margin: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.menu button:hover {
+    background-color: #45a049;
+}
+
+.presentacion {
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.nombre {
+    color: rgb(0, 0, 0);
+    padding: 20px;
+    text-align: center;
+}
+
+.contenedor2 {
+    margin: 20px auto;
+    width: 20%;
+    max-width: 800px;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form textarea {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+form button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #45a049;
+}
+
+.formulario-salida {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.formulario-salida label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.formulario-salida select,
+.formulario-salida input[type="checkbox"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.formulario-salida input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario-salida input[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+.formulario-registrar-llegada {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.formulario-registrar-llegada label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.formulario-registrar-llegada input[type="checkbox"] {
+    margin-bottom: 10px;
+}
+
+.formulario-registrar-llegada button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario-registrar-llegada button:hover {
+    background-color: #45a049;
+}
+
+.formulario-asignar-paquetes {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px
+    solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.formulario-asignar-paquetes label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.formulario-asignar-paquetes select,
+.formulario-asignar-paquetes input[type="checkbox"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+.formulario-asignar-paquetes button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario-asignar-paquetes button:hover {
+    background-color: #45a049;
+}
+
+.registro-entrega {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.registro-entrega h1 {
+    text-align: center;
+}
+
+.registro-entrega label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.registro-entrega input[type="text"],
+.registro-entrega textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.registro-entrega input[type="radio"] {
+    margin-right: 10px;
+}
+
+.registro-entrega button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.registro-entrega button:hover {
+    background-color: #45a049;
+}
+
+.volver2{
+    text-align: center;
+
+}
