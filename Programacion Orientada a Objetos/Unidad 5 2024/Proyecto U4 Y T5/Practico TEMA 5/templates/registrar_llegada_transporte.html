@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Llegada de Transporte{% endblock %}
+
+{% block content %}
+<h1>Registrar Llegada de Transporte</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul class="flashes">
+            {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+
+<div class="formulario-registrar-llegada">
+    <form method="POST" action="/registrar_llegada_transporte?sucursal_actual_id={{ sucursal_actual_id }}">
+        {% if transportes %}
+            <label for="transporte_id">Seleccionar Transporte(s):</label><br>
+            {% for transporte in transportes %}
+                <input type="checkbox" name="transporte_ids" value="{{ transporte.id }}">
+                Transporte: {{ transporte.numerotransporte }} - {{ transporte.fechahorasalida }}<br>
+            {% endfor %}
+            <button type="submit">Registrar Llegada</button>
+        {% else %}
+            <p>No hay transportes pendientes de llegada.</p>
+        {% endif %}
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}LogiPack - Despachante{% endblock %}
+
+{% block content %}
+<div class="presentacion">
+    <h2>Bienvenido a la página de gestión de Despachantes</h2>  
+    <p><strong>Seleccionó la sucursal {{ sucursal_numero }}: {{ sucursal_localidad }}, {{ sucursal_provincia }}</strong></p>
+</div>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+<div class="menu">
+    <a href="{{ url_for('registrar_paquete', sucursal_id=sucursal_id) }}">Registrar paquete</a>
+    <a href="{{ url_for('registrar_salida_transporte', sucursal_id=sucursal_id) }}">Salida de Transporte</a>
+    <a href="{{ url_for('registrar_llegada_transporte', sucursal_id=sucursal_id) }}">Registrar Llegada de Transporte</a>
+    <a href="{{ url_for('asignar_paquetes', sucursal_id=sucursal_id) }}">Asignar Paquetes a Repartidor</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset='UTF-8'>
+    <title>LogiPack</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/estilos.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="../static/img/logo.webp" alt="LogiPack Logo" class="logo"> <h1>LogiPack</h1>
+    </header>
+    <main class="contenedor">
+        <input type="radio" id="mostrar-lista" name="checklista">
+        <label for="mostrar-lista" class="boton-accion">DESPACHANTE</label>
+        <div class="contenedor-lista">
+            <div class="scroll-window">
+                {% for sucursal in sucursales %}
+                <div class="sucursales-sucursal">
+                    <div class="contenido">
+                        <p><strong>Número de sucursal:</strong> {{ sucursal.numero }}</p>
+                        <p><strong>Provincia:</strong> {{ sucursal.provincia }}</p>
+                        <p><strong>Localidad:</strong> {{ sucursal.localidad }}</p>
+                    </div>
+                    <form action="{{ url_for('mostrar_sucursales') }}" method="POST">
+                        <input type="hidden" name="sucursal_id" value="{{ sucursal.id }}">
+                        <button type="submit" name="Elegir" class="boton-accion">Seleccionar</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <input type="radio" id="mostrar-formulario" name="checklista">
+        <label for="mostrar-formulario" class="boton-accion">REPARTIDOR</label>
+        
+        <div class="contenedor-formulario">
+            <form action="{{ url_for('ingresar_repartidor') }}" method="POST">
+                <label for="NroRepartidor"><strong>Número de Repartidor:</strong> </label>
+                <input type="text" name="NroRepartidor" placeholder="Ingrese Número">
+                <label for="DNI"><strong>DNI:</strong> </label>
+                <input type="text" name="DNI" placeholder="Ingrese DNI">
+                <button type="submit" name="Ingresar" class="boton-accion">Ingresar</button>
+            </form>
+        </div>
+        {% if error %}
+            <p style="color: red; text-align: center;">{{ error }}</p>
+        {% endif %}
+    </main>
+</body>
+</html>

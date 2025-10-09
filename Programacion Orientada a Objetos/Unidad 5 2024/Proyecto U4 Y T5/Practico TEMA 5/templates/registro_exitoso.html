@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Paquete{% endblock %}
+
+{% block content %}
+<h1>Registrar Paquete</h1>
+<form method="POST">
+    {% if error %}
+        <p style="color: red; text-align: center;">{{ error }}</p>
+    {% endif %}
+    
+    <label for="peso">Peso:</label>
+    <input type="text" id="peso" name="peso">
+    <br><br>
+    
+    <label for="nomdestinatario">Nombre del Destinatario:</label>
+    <input type="text" id="nomdestinatario" name="nomdestinatario">
+    <br><br>
+    
+    <label for="dirdestinatario">Dirección del Destinatario:</label>
+    <input type="text" id="dirdestinatario" name="dirdestinatario">
+    <br><br>
+    
+    <label for="idsucursal">Sucursal Destino:</label>
+    <select id="idsucursal" name="idsucursal">
+        {% for sucursal in sucursales %}
+            <option value="{{ sucursal.id }}">{{ sucursal.numero }} - {{ sucursal.provincia }} - {{ sucursal.localidad }}</option>
+        {% endfor %}
+    </select> 
+    <br><br>
+    
+    <button type="submit">Registrar Paquete</button>
+</form>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div id="flash-message" class="alert alert-{{ category }}">
+            <p style="color: rgb(1, 147, 32); text-align: center;">{{ message }}</p>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<meta http-equiv="refresh" content="1;URL='/'">
+{% endblock %}

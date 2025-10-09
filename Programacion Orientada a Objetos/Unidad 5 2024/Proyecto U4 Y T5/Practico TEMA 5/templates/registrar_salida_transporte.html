@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Salida de Transporte{% endblock %}
+
+{% block content %}
+    <h1>Registrar Salida de Transporte</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <div class="Salida">
+        <form action="" method="post" class="formulario-salida">
+            <input type="hidden" name="sucursal_actual" value="{{ sucursal_actual }}">
+            
+            <label for="idsucursal">Sucursal de destino:</label>
+            <select id="idsucursal" name="idsucursal" onchange="this.form.submit()">
+                <option value="">Seleccione una sucursal</option>
+                {% for sucursal in sucursales %}
+                    <option value="{{ sucursal.id }}" {% if sucursal.id|string == selected_sucursal|string %}selected{% endif %}>
+                        {{ sucursal.numero }} - {{ sucursal.provincia }} - {{ sucursal.localidad }}
+                    </option>
+                {% endfor %}
+            </select>
+            
+            <br><br>
+            
+            <label for="paquetes_ids">Paquetes a transportar:</label>
+            {% if paquetes %}
+                <ul>
+                    {% for paquete in paquetes %}
+                        <li>
+                            <input type="checkbox" id="paquete_{{ paquete.id }}" name="paquetes_ids" value="{{ paquete.id }}">
+                            <label for="paquete_{{ paquete.id }}">{{ paquete.numeroenvio }} - {{ paquete.dirdestinatario }}</label>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No existen paquetes pendientes.</p>
+            {% endif %}
+            
+            <input type="submit" value="Registrar transporte">
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+{% endblock %}
