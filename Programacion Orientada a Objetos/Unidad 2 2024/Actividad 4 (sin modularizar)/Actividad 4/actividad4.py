@@ -111,7 +111,7 @@ class GestorMotos:
         self.__lista=[]
     def cargar (self):
         #se abre el cvs
-        with open(r"D:\Documentos\Maxi ;)\&&Informatica\LCC\Segundo Año\Programacion Orientada a Objetos\Unidad 2 2023\Codigos\Actividad 4\datos_Motos.csv",'r') as archivo:
+        with open(r"",'r') as archivo:
             reader= csv.reader(archivo,delimiter=',')
             next(reader)#se salta la primera fila, generalmente son los encabezados
             
@@ -148,7 +148,7 @@ class GestorPedidos:
     def __init__(self) -> None:
         self.__listaP=[]
     def cargar (self):
-        with open(r"D:\Documentos\Maxi ;)\&&Informatica\LCC\Segundo Año\Programacion Orientada a Objetos\Unidad 2 2023\Codigos\Actividad 4\datos_pedidos.csv",'r')as archivo:
+        with open(r"",'r')as archivo:
             reader=csv.reader(archivo,delimiter=',')
             next(reader)
             for fila in reader:
@@ -321,4 +321,5 @@ if __name__=='__main__':
     print("Se desplegara el Menú de acciones")
     objeto.MenuDeOpciones()
     print("Nos vimo")
+
 
