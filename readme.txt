@@ -1,1 +1,0 @@
-archivo de texto para que no me borre la carpeta ppal
